@@ -33,7 +33,8 @@ add_library(mdcat_mermaid STATIC
   src/mermaid/labels.cpp
   src/mermaid/flowchart.cpp
   src/mermaid/sequence.cpp
-  src/mermaid/pie.cpp)
+  src/mermaid/pie.cpp
+  src/mermaid/class_diagram.cpp)
 target_link_libraries(mdcat_mermaid PUBLIC mdcat_ascii)
 
 add_library(mdcat_md STATIC src/md/terminal_renderer.cpp)

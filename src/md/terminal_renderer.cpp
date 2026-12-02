@@ -310,8 +310,7 @@ class TerminalRenderer::Impl {
             beginBlock();
             startLeaf(Leaf::Heading);
             pushStyle(colors[headingLevel_], "");
-            if (headingLevel_ >= 3)
-                inl_ += std::string(headingLevel_, '#') + " ";
+
             break;
         }
         case MD_BLOCK_CODE: {
@@ -473,9 +472,20 @@ class TerminalRenderer::Impl {
             emit(l);
             w = std::max(w, text::displayWidth(l));
         }
-        if (headingLevel_ <= 2) {
-            char32_t ch = headingLevel_ == 1 ? g_.heavyHline : g_.hline;
-            emit(paint(colors[headingLevel_], text::repeat(text::utf8(ch), w)));
+        char32_t ch = headingLevel_ == 1       ? g_.heavyHline
+                      : headingLevel_ == 2     ? g_.hline
+                      : g_.dashedH != 0        ? g_.dashedH
+                      : 0;
+        if (ch) {
+            std::string deco;
+            if (g_.dashedH == 0 && ch != g_.heavyHline) {
+                // No dashed glyph: alternate hline/space for a dotted effect
+                for (int i = 0; i < w; i++)
+                    deco += (i % 2 == 0) ? text::utf8(g_.hline) : " ";
+            } else {
+                deco = text::repeat(text::utf8(ch), w);
+            }
+            emit(paint(colors[headingLevel_], deco));
         }
         leaf_ = Leaf::None;
         inl_.clear();

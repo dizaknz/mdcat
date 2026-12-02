@@ -20,5 +20,6 @@ Lines renderFlowchart(const Lines &src, const Options &opt);
 Lines renderStateDiagram(const Lines &src, const Options &opt);
 Lines renderSequence(const Lines &src, const Options &opt);
 Lines renderPie(const Lines &src, const Options &opt);
+Lines renderClassDiagram(const Lines &src, const Options &opt);
 
 } // namespace mermaid::detail

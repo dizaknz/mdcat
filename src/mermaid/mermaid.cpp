@@ -42,6 +42,8 @@ std::optional<std::vector<std::string>> render(std::string_view source, const Op
         out = detail::renderStateDiagram(lines, options);
     else if (kind == "pie")
         out = detail::renderPie(lines, options);
+    else if (kind == "classDiagram")
+        out = detail::renderClassDiagram(lines, options);
 
     if (out.empty())
         return std::nullopt;
